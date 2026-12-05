@@ -1,0 +1,150 @@
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #241006 0%,
+      #120a06 45%,
+      #080706 100%
+    );
+}
+
+.welcome-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ff790009 1px, transparent 1px),
+    linear-gradient(90deg, #ff790009 1px, transparent 1px);
+  background-size: 85px 85px;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-mark {
+  width: 190px;
+  height: 190px;
+  overflow: visible;
+  margin-bottom: 55px;
+  filter:
+    drop-shadow(0 0 12px #ff7900)
+    drop-shadow(0 0 35px #ff6500);
+}
+
+.brand-name {
+  position: relative;
+  padding: 10px 25px;
+}
+
+.glitch-word {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(65px, 13vw, 155px);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff0f2;
+  text-shadow:
+    -5px 0 #fa303b,
+    5px 0 #00d5e8;
+  animation: glitch 3s infinite;
+}
+
+.light-streak {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform-origin: left;
+  background: #ff7900;
+  box-shadow:
+    0 0 12px #ff7900,
+    0 12px 0 #fff0f2,
+    0 25px 0 #f52b35;
+}
+
+.welcome-caption {
+  margin-top: 45px;
+  color: #ff7900;
+  font-size: 10px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+
+.welcome-subtitle {
+  margin-top: 18px;
+  color: #b9a69a;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.loading-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left;
+  background: #ff7900;
+  box-shadow: 0 0 15px #ff7900;
+}
+
+@keyframes glitch {
+  0%, 90%, 100% {
+    transform: translate(0);
+  }
+
+  92% {
+    transform: translate(-4px, 2px);
+  }
+
+  94% {
+    transform: translate(4px, -2px);
+  }
+
+  96% {
+    transform: translate(-2px, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-mark {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 40px;
+  }
+
+  .glitch-word {
+    letter-spacing: 5px !important;
+  }
+
+  .welcome-caption {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .welcome-subtitle {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-word {
+    animation: none;
+  }
+}
